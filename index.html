@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Валентинка</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+  <main class="card">
+    <header class="hero">
+      <div class="sparkle" aria-hidden="true"></div>
+      <img class="hero-img" id="heroImg" alt="Милая иллюстрация" src="images/first.png" />
+      <h1 id="question">Настенька, Ты будешь моей валентинкой?</h1>
+    </header>
+
+    <section class="actions" id="actions" aria-label="Ответ">
+      <button id="yesBtn" class="btn btn-yes">Да</button>
+      <button id="noBtn" class="btn btn-no" aria-label="Нет">Нет</button>
+    </section>
+
+    <section class="after" id="after" aria-live="polite">
+      <div class="reveal">
+        <img class="second-img" id="secondImg" alt="Вторая картинка" src="images/second.jpg" />
+        <div class="message">
+          <h2>Спасибо!</h2>
+          <p>Ты — моё счастье. Пусть этот год для нас будет самым тёплым и нежным.</p>
+          <p class="small">С любовью, зомби.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+  <audio id="bgMusic" src="audio/music.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

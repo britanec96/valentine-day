@@ -1,0 +1,213 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600&display=swap');
+
+:root {
+  --bg-1: #fde6ee;
+  --bg-2: #f7d2e5;
+  --bg-3: #ffdbe7;
+  --card: #fff6fb;
+  --accent: #ff5f8f;
+  --accent-2: #ff8fb1;
+  --text: #4a2b3b;
+  --shadow: rgba(255, 95, 143, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Nunito', system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 10%, var(--bg-2), transparent),
+              radial-gradient(900px 500px at 80% 20%, var(--bg-3), transparent),
+              linear-gradient(180deg, var(--bg-1), #fff);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bg-blobs {
+  position: fixed;
+  inset: -20vmax;
+  background:
+    radial-gradient(closest-side, rgba(255, 175, 200, 0.45), transparent 70%),
+    radial-gradient(closest-side, rgba(255, 200, 220, 0.35), transparent 70%);
+  filter: blur(40px);
+  animation: float 14s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 780px);
+  background: var(--card);
+  border-radius: 28px;
+  padding: 28px 26px 36px;
+  box-shadow: 0 20px 60px var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 40px);
+  margin: 6px 0 0;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.8;
+  font-size: clamp(14px, 2.2vw, 18px);
+}
+
+.hero-img {
+  width: min(70vw, 320px);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 18px 30px rgba(255, 105, 135, 0.25));
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 64px;
+}
+
+.btn {
+  border: 0;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 12px 24px rgba(255, 95, 143, 0.35);
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-no {
+  background: #ffe3ee;
+  color: #9b516b;
+  position: absolute;
+  box-shadow: inset 0 0 0 2px rgba(255, 143, 177, 0.35);
+}
+
+.after {
+  margin-top: 20px;
+  display: none;
+}
+
+.after.show {
+  display: block;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.reveal {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  justify-items: center;
+}
+
+.second-img {
+  width: min(80vw, 360px);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: transform 1.2s ease, opacity 1.2s ease;
+  filter: drop-shadow(0 18px 30px rgba(255, 105, 135, 0.3));
+}
+
+.after.show .second-img {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.message {
+  text-align: center;
+  background: #fff;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 183, 205, 0.5);
+}
+
+.message h2 {
+  margin: 0 0 4px;
+  font-family: 'Playfair Display', serif;
+}
+
+.message p {
+  margin: 6px 0;
+}
+
+.small {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.sparkle {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0 30%, transparent 40%),
+              conic-gradient(from 0deg, rgba(255, 143, 177, 0.35), transparent 60%);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: twirl 6s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes twirl {
+  to { transform: rotate(360deg); }
+}
+
+#heartsCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 520px) {
+  .card { padding: 20px 18px 28px; }
+  .btn { width: 100%; max-width: 220px; }
+  .actions { min-height: 160px; }
+}
